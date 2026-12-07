@@ -1,13 +1,20 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { describe, it } from "node:test";
 import {
+  createRevealScheduler,
   resolveInternalNavigationTarget,
   type TransitionLinkCandidate,
 } from "./page-transition";
 
 const PRIMARY_BUTTON = 0;
 const MIDDLE_BUTTON = 1;
+const ZERO_COUNT = 0;
+const ONE_COUNT = 1;
 const DEFAULT_ORIGIN = "https://vyan.example";
+const SHAPE_RULE_REGEX = /\.transition__shape\s*\{[^}]*\}/;
+const WIDTH_130VW_REGEX = /width:\s*130vw/;
+const FLEX_SHRINK_ZERO_REGEX = /flex-shrink:\s*0/;
 
 const makeCandidate = (
   overrides: Partial<TransitionLinkCandidate> = {}
@@ -169,5 +176,107 @@ describe("resolveInternalNavigationTarget", () => {
       resolveInternalNavigationTarget(makeCandidate({ href: "   " })),
       null
     );
+  });
+});
+
+describe("createRevealScheduler", () => {
+  it("still reveals when pathname changes again before the first RAF fires", () => {
+    const queuedFrames = new Map<number, () => void>();
+    let nextId = 1;
+    let revealCount = 0;
+    let clearFallbackCount = 0;
+
+    const scheduler = createRevealScheduler({
+      scheduleFrame: (cb) => {
+        const id = nextId;
+        nextId += 1;
+        queuedFrames.set(id, cb);
+        return id;
+      },
+      cancelFrame: (id) => {
+        queuedFrames.delete(id);
+      },
+      clearFallback: () => {
+        clearFallbackCount += 1;
+      },
+      onReveal: () => {
+        revealCount += 1;
+      },
+      onReset: () => {
+        // Unused in this test case.
+      },
+    });
+
+    scheduler.beginTransition();
+    const cancelFirst = scheduler.onPathnameChange();
+    // Simulate rapid second pathname commit before RAF fires
+    cancelFirst();
+    scheduler.onPathnameChange();
+
+    assert.equal(revealCount, ZERO_COUNT);
+    assert.equal(clearFallbackCount, ZERO_COUNT);
+    assert.equal(queuedFrames.size, ONE_COUNT);
+
+    for (const cb of queuedFrames.values()) {
+      cb();
+    }
+
+    assert.equal(revealCount, ONE_COUNT);
+    assert.equal(clearFallbackCount, ONE_COUNT);
+    assert.equal(scheduler.isPending(), false);
+  });
+
+  it("resets overlay if popstate arrives between pathname commit and RAF", () => {
+    const queuedFrames = new Map<number, () => void>();
+    let nextId = 1;
+    let revealCount = 0;
+    let resetCount = 0;
+    let clearFallbackCount = 0;
+
+    const scheduler = createRevealScheduler({
+      scheduleFrame: (cb) => {
+        const id = nextId;
+        nextId += 1;
+        queuedFrames.set(id, cb);
+        return id;
+      },
+      cancelFrame: (id) => {
+        queuedFrames.delete(id);
+      },
+      clearFallback: () => {
+        clearFallbackCount += 1;
+      },
+      onReveal: () => {
+        revealCount += 1;
+      },
+      onReset: () => {
+        resetCount += 1;
+      },
+    });
+
+    scheduler.beginTransition();
+    scheduler.onPathnameChange();
+    scheduler.onPopState();
+
+    for (const cb of queuedFrames.values()) {
+      cb();
+    }
+
+    assert.equal(resetCount, ONE_COUNT);
+    assert.equal(clearFallbackCount, ONE_COUNT);
+    assert.equal(revealCount, ZERO_COUNT);
+    assert.equal(scheduler.isPending(), false);
+  });
+});
+
+describe("transition overlay CSS geometry", () => {
+  it("prevents flex shrinking of .transition__shape below 130vw", () => {
+    const css = readFileSync(
+      new URL("../../app/globals.css", import.meta.url),
+      "utf8"
+    );
+    const shapeBlock = css.match(SHAPE_RULE_REGEX)?.at(ZERO_COUNT) ?? "";
+    assert.match(shapeBlock, WIDTH_130VW_REGEX);
+    assert.match(shapeBlock, FLEX_SHRINK_ZERO_REGEX);
   });
 });

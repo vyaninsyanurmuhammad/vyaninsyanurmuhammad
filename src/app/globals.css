@@ -144,6 +144,7 @@
 .transition__shape {
   width: 130vw;
   height: 130vh;
+  flex-shrink: 0;
   color: #a3e635;
 }
 

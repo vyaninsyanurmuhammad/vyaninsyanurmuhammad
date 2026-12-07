@@ -3,10 +3,12 @@
 import { usePathname, useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef } from "react";
 import {
+  createRevealScheduler,
   playInitialTransitionReveal,
   playRouteTransitionIn,
   playRouteTransitionOut,
   prefersReducedMotion,
+  type RevealScheduler,
   resetActiveTransition,
   resolveInternalNavigationTarget,
   TRANSITION_FALLBACK_TIMEOUT_MS,
@@ -23,10 +25,10 @@ export default function PageTransition() {
   const wrapRef = useRef<HTMLDivElement | null>(null);
   const initialDoneRef = useRef(false);
   const isTransitioningRef = useRef(false);
-  const pendingRevealRef = useRef(false);
   const prevPathnameRef = useRef(pathname);
   const isMountedRef = useRef(true);
   const fallbackTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const schedulerRef = useRef<RevealScheduler | null>(null);
 
   const clearFallbackTimer = useCallback(() => {
     if (fallbackTimerRef.current !== null) {
@@ -34,6 +36,24 @@ export default function PageTransition() {
       fallbackTimerRef.current = null;
     }
   }, []);
+
+  if (schedulerRef.current === null) {
+    schedulerRef.current = createRevealScheduler({
+      scheduleFrame: (callback) => requestAnimationFrame(callback),
+      cancelFrame: (id) => cancelAnimationFrame(id),
+      clearFallback: clearFallbackTimer,
+      onReveal: () => {
+        isTransitioningRef.current = false;
+        if (isMountedRef.current) {
+          playRouteTransitionIn(wrapRef.current);
+        }
+      },
+      onReset: () => {
+        isTransitioningRef.current = false;
+        resetActiveTransition(wrapRef.current);
+      },
+    });
+  }
 
   useEffect(() => {
     isMountedRef.current = true;
@@ -57,19 +77,18 @@ export default function PageTransition() {
     return () => {
       isMountedRef.current = false;
       clearFallbackTimer();
+      schedulerRef.current?.cancelPending();
+      isTransitioningRef.current = false;
       resetActiveTransition(wrap);
     };
   }, [clearFallbackTimer]);
 
   useEffect(() => {
     const handlePopState = () => {
-      if (!(isTransitioningRef.current || pendingRevealRef.current)) {
+      if (!(isTransitioningRef.current || schedulerRef.current?.isPending())) {
         return;
       }
-      clearFallbackTimer();
-      isTransitioningRef.current = false;
-      pendingRevealRef.current = false;
-      resetActiveTransition(wrapRef.current);
+      schedulerRef.current?.onPopState();
     };
 
     const handleClick = (event: MouseEvent) => {
@@ -111,14 +130,14 @@ export default function PageTransition() {
       }
 
       isTransitioningRef.current = true;
-      pendingRevealRef.current = true;
+      schedulerRef.current?.beginTransition();
       clearFallbackTimer();
       fallbackTimerRef.current = setTimeout(() => {
         fallbackTimerRef.current = null;
-        if (!pendingRevealRef.current) {
+        if (!schedulerRef.current?.isPending()) {
           return;
         }
-        pendingRevealRef.current = false;
+        schedulerRef.current.cancelPending();
         isTransitioningRef.current = false;
         playRouteTransitionIn(wrapRef.current);
       }, TRANSITION_FALLBACK_TIMEOUT_MS);
@@ -126,13 +145,13 @@ export default function PageTransition() {
       const navigateAfterSweep = async () => {
         try {
           await playRouteTransitionOut(wrapRef.current);
-          if (!(isMountedRef.current && pendingRevealRef.current)) {
+          if (!(isMountedRef.current && schedulerRef.current?.isPending())) {
             return;
           }
           router.push(targetPath);
         } catch {
           clearFallbackTimer();
-          pendingRevealRef.current = false;
+          schedulerRef.current?.cancelPending();
           isTransitioningRef.current = false;
           resetActiveTransition(wrapRef.current);
         }
@@ -156,29 +175,17 @@ export default function PageTransition() {
     }
     prevPathnameRef.current = pathname;
 
-    if (!pendingRevealRef.current) {
+    if (!schedulerRef.current?.isPending()) {
       return;
     }
-
-    clearFallbackTimer();
-    pendingRevealRef.current = false;
-    isTransitioningRef.current = false;
 
     if (!window.location.hash) {
       window.dispatchEvent(new CustomEvent(TRANSITION_SCROLL_TOP_EVENT));
       window.scrollTo(SCROLL_TOP_Y, SCROLL_TOP_Y);
     }
 
-    const rafId = requestAnimationFrame(() => {
-      if (isMountedRef.current) {
-        playRouteTransitionIn(wrapRef.current);
-      }
-    });
-
-    return () => {
-      cancelAnimationFrame(rafId);
-    };
-  }, [pathname, clearFallbackTimer]);
+    return schedulerRef.current.onPathnameChange();
+  }, [pathname]);
 
   return (
     <div aria-hidden="true" data-transition-wrap="" ref={wrapRef}>

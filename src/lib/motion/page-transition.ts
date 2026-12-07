@@ -34,6 +34,81 @@ export type TransitionLinkCandidate = {
   currentPathname: string;
 };
 
+export type RevealSchedulerDeps = {
+  scheduleFrame: (callback: () => void) => number;
+  cancelFrame: (id: number) => void;
+  clearFallback: () => void;
+  onReveal: () => void;
+  onReset: () => void;
+};
+
+export type RevealScheduler = {
+  beginTransition: () => void;
+  cancelPending: () => void;
+  isPending: () => boolean;
+  onPathnameChange: () => () => void;
+  onPopState: () => void;
+};
+
+export function createRevealScheduler(
+  deps: RevealSchedulerDeps
+): RevealScheduler {
+  let pending = false;
+  let queuedFrameId: number | null = null;
+
+  const cancelQueuedFrame = () => {
+    if (queuedFrameId !== null) {
+      deps.cancelFrame(queuedFrameId);
+      queuedFrameId = null;
+    }
+  };
+
+  return {
+    beginTransition: () => {
+      cancelQueuedFrame();
+      pending = true;
+    },
+    cancelPending: () => {
+      cancelQueuedFrame();
+      pending = false;
+    },
+    isPending: () => pending,
+    onPathnameChange: () => {
+      if (!pending) {
+        return () => {
+          // No pending reveal to cancel.
+        };
+      }
+      cancelQueuedFrame();
+      const frameId = deps.scheduleFrame(() => {
+        if (queuedFrameId !== frameId || !pending) {
+          return;
+        }
+        queuedFrameId = null;
+        pending = false;
+        deps.clearFallback();
+        deps.onReveal();
+      });
+      queuedFrameId = frameId;
+      return () => {
+        if (queuedFrameId === frameId) {
+          deps.cancelFrame(frameId);
+          queuedFrameId = null;
+        }
+      };
+    },
+    onPopState: () => {
+      if (!pending && queuedFrameId === null) {
+        return;
+      }
+      cancelQueuedFrame();
+      pending = false;
+      deps.clearFallback();
+      deps.onReset();
+    },
+  };
+}
+
 let pluginsRegistered = false;
 let activeTransitionTl: gsap.core.Timeline | null = null;
 
