@@ -12,6 +12,7 @@ import GitHubIcon from "@/components/icons/github-icon";
 import InstagramIcon from "@/components/icons/instagram-icon";
 import LinkedInIcon from "@/components/icons/linkedin-icon";
 import XIcon from "@/components/icons/x-icon";
+import CatalogStickerShortcut from "@/features/portfolio-catalog/components/catalog-sticker-shortcut";
 import PortfolioCatalogPreview from "@/features/portfolio-catalog/components/portfolio-catalog-preview";
 import { cn } from "@/lib/utils";
 import ProjectArchiveCard from "./components/project-archive-card";
@@ -207,6 +208,7 @@ export default function Home() {
   return (
     <main className="relative min-h-svh w-full font-sans">
       <CursorSpotlight />
+      <CatalogStickerShortcut />
       <div
         className="container mx-auto flex min-h-svh flex-col gap-20 px-2.5 md:grid md:grid-cols-2"
         ref={container}
