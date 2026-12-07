@@ -3,6 +3,9 @@
 import Lenis from "lenis";
 import type React from "react";
 import { useEffect, useRef } from "react";
+import { TRANSITION_SCROLL_TOP_EVENT } from "@/lib/motion/page-transition";
+
+const SCROLL_TOP_OFFSET = 0;
 
 export default function ScrollSmoothLayout({
   children,
@@ -47,6 +50,11 @@ export default function ScrollSmoothLayout({
     };
     lenis.on("scroll", onLenisScroll);
 
+    const onTransitionScrollTop = () => {
+      lenis.scrollTo(SCROLL_TOP_OFFSET, { immediate: true });
+    };
+    window.addEventListener(TRANSITION_SCROLL_TOP_EVENT, onTransitionScrollTop);
+
     const raf = (time: number) => {
       lenis.raf(time);
       rafRef.current = requestAnimationFrame(raf);
@@ -57,6 +65,10 @@ export default function ScrollSmoothLayout({
       if (rafRef.current) {
         cancelAnimationFrame(rafRef.current);
       }
+      window.removeEventListener(
+        TRANSITION_SCROLL_TOP_EVENT,
+        onTransitionScrollTop
+      );
       lenis.off("scroll", onLenisScroll);
       document.documentElement.classList.remove("lenis");
       lenis.destroy();

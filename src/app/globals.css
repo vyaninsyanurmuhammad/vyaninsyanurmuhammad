@@ -124,3 +124,37 @@
     color: var(--accent-foreground);
   }
 }
+
+[data-transition-wrap] {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  background-color: #a3e635;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+[data-transition-wrap][data-transition-ready] {
+  background-color: transparent;
+}
+
+.transition__shape {
+  width: 130vw;
+  height: 130vh;
+  color: #a3e635;
+}
+
+.transition__svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-transition-wrap] {
+    display: none;
+  }
+}

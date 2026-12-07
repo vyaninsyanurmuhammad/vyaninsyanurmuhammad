@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import PageTransition from "@/components/layouts/page-transition";
 import ScrollSmoothLayout from "@/components/layouts/scroll-smooth-layout";
 import { cn } from "@/lib/utils";
 
@@ -44,6 +45,7 @@ export default function RootLayout({
         )}
         suppressHydrationWarning
       >
+        <PageTransition />
         <ScrollSmoothLayout>{children}</ScrollSmoothLayout>
       </body>
     </html>
