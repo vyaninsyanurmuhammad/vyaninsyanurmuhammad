@@ -491,13 +491,16 @@ export default function Home() {
                   )
                 )}
               </ul>
-              <Link
+              <a
                 className="group flex flex-row items-center justify-start gap-2 text-slate-100 hover:text-lime-400"
-                href="https://drive.google.com/file/d/1wq-uPJVgFBDXqv8sMTfQJ5ZBK6mghf8A/view?usp=sharing"
+                data-no-transition=""
+                href="/Vyan_Insya_Nur_Muhammad_Fullstack_Developer.pdf"
+                rel="noopener noreferrer"
+                target="_blank"
               >
                 <span>See My ATS Resume</span>
                 <ArrowRight className="h-4 w-4 text-slate-100 group-hover:scale-125 group-hover:stroke-2 group-hover:text-lime-400" />
-              </Link>
+              </a>
             </section>
 
             <div className="pt-16 md:pt-20" ref={catalogRef}>
