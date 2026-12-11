@@ -14,12 +14,12 @@ const PortfolioCatalogPreview = () => {
       id="catalog"
     >
       <div className="flex flex-col gap-2">
-        <p
+        <h2
           className="after: after:-bottom-1 relative w-fit font-semibold text-lg text-white uppercase"
           id="portfolio-catalog-heading"
         >
           Portfolio Catalog
-        </p>
+        </h2>
         <p className="max-w-2xl text-slate-400 text-sm">
           Selected projects in a visual catalog. Open the full page to browse
           every item.

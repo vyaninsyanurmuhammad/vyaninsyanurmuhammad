@@ -436,9 +436,9 @@ export default function Home() {
               id="work"
               ref={jobsRef}
             >
-              <p className="after: after:-bottom-1 relative w-fit font-semibold text-lg text-white uppercase">
+              <h2 className="after: after:-bottom-1 relative w-fit font-semibold text-lg text-white uppercase">
                 Work Experience
-              </p>
+              </h2>
               <ul className="group/list flex flex-col gap-0">
                 {works.map(
                   (
@@ -472,9 +472,9 @@ export default function Home() {
               id="project"
               ref={projectsRef}
             >
-              <p className="after: after:-bottom-1 relative w-fit font-semibold text-lg text-white uppercase">
+              <h2 className="after: after:-bottom-1 relative w-fit font-semibold text-lg text-white uppercase">
                 Project Experience
-              </p>
+              </h2>
               <ul className="group/list flex flex-col gap-8">
                 {projects.map(
                   ({ title, description, href, tools, image }, index) => (
@@ -519,9 +519,9 @@ export default function Home() {
                 </div>
               </div>
               <p className="col-span-5 text-sm text-white">
-                Developed by vyaninsyanurmuhammad in Visual Studio Code. Built
-                with Next.js and Tailwind CSS, deployed with Vercel. All text is
-                set in the Outfit typeface.
+                Developed by Vyan Insya Nur Muhammad in Visual Studio Code.
+                Built with Next.js and Tailwind CSS, deployed with Vercel. All
+                text is set in the Outfit typeface.
               </p>
             </div>
           </div>

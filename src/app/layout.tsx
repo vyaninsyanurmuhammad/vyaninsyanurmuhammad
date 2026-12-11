@@ -3,6 +3,12 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import PageTransition from "@/components/layouts/page-transition";
 import ScrollSmoothLayout from "@/components/layouts/scroll-smooth-layout";
+import {
+  SITE_DESCRIPTION,
+  SITE_JOB_TITLE,
+  SITE_NAME,
+  SITE_URL,
+} from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 const geistSans = Geist({
@@ -16,12 +22,18 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(
-    process.env.NEXT_PUBLIC_BASE_URL ?? "http://localhost:3000"
-  ),
-  title: "Vyan Insya Nur Muhammad",
-  description:
-    "Craft digital masterpieces: pixel-perfect, captivating, and seamlessly accessible.",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: `${SITE_NAME} | ${SITE_JOB_TITLE}`,
+    template: `%s | ${SITE_NAME}`,
+  },
+  description: SITE_DESCRIPTION,
+  authors: [{ name: SITE_NAME, url: SITE_URL }],
+  creator: SITE_NAME,
+  // Title, description and image are inherited per page, so they stay out of here.
+  openGraph: { type: "website", siteName: SITE_NAME, locale: "en_US" },
+  twitter: { card: "summary_large_image", creator: "@NurVyan" },
+  verification: { google: process.env.GOOGLE_SITE_VERIFICATION },
   icons: {
     icon: ["/favicon.ico?v=4"],
     apple: ["/apple-touch-icon.png?v=4"],

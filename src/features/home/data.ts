@@ -88,10 +88,10 @@ export const projects: ProjectItem[] = portfolioCatalogItems.map(
 );
 
 export const contacts: ContactLink[] = [
-  { type: "github", href: "https://github.com/vyaninsyanurmuhamad" },
+  { type: "github", href: "https://github.com/vyaninsyanurmuhammad" },
   {
     type: "linkedin",
-    href: "https://www.linkedin.com/in/vyaninsyanurmuhamad/",
+    href: "https://www.linkedin.com/in/vyaninsyanurmuhammad/",
   },
   {
     type: "instagram",

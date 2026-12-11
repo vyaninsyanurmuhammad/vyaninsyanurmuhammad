@@ -48,9 +48,9 @@ const ProjectArchiveCard = ({
 
           <div className="z-10 flex flex-col items-start gap-4">
             <div className="flex flex-row items-end gap-3 group-hover:items-start">
-              <h4 className="font-medium text-white group-hover:text-lime-400">
+              <h3 className="font-medium text-white group-hover:text-lime-400">
                 {title ?? "-"}
-              </h4>
+              </h3>
               <ArrowUpRight className="h-4 w-4 text-slate-100 group-hover:scale-125 group-hover:stroke-2 group-hover:text-lime-400" />
             </div>
 
