@@ -90,11 +90,19 @@ export default function Home() {
     let ticking = false;
     let rafId = 0;
 
-    // Pick the last section whose top has crossed a "band" (40% viewport) => deterministic, ordered, no flicker.
+    // Pick the last section whose top has crossed a "band" => deterministic, ordered, no flicker.
     const BAND_POSITION_RATIO = 0.4; // 40% of viewport height for section activation
+    // Sections use `scroll-mt-24` (96px), so a nav click parks the section top at 96px.
+    // Near the top of the page the band starts just below that and follows the scroll
+    // down to 40%; otherwise on tall viewports the short "about" section never wins,
+    // because "work" already sits above the 40% line at scrollY 0.
+    const MIN_BAND_PX = 120;
     const computeActive = () => {
       const vh = window.innerHeight;
-      const bandY = vh * BAND_POSITION_RATIO;
+      const bandY = Math.min(
+        vh * BAND_POSITION_RATIO,
+        MIN_BAND_PX + window.scrollY
+      );
       let chosen: Key = "about";
       let maxTop = Number.NEGATIVE_INFINITY;
 
