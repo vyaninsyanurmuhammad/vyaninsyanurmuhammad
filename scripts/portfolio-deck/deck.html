@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Vyan Insya Nur Muhammad — Selected Works</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400..600&display=swap"
+      rel="stylesheet"
+    >
+    <style>
+  @page { size: 1920px 1080px; margin: 0; }
+  :root {
+    --bg: #0b0b0e;
+    --surface: #16161b;
+    --line: rgba(255, 255, 255, 0.09);
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --dim: #64748b;
+    --lime: #a3e635;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: var(--bg); }
+  body {
+    font-family: "Geist", system-ui, sans-serif;
+    color: var(--text);
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .slide {
+    position: relative;
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    background: var(--bg);
+    page-break-after: always;
+    break-after: page;
+  }
+  .slide:last-child { page-break-after: auto; break-after: auto; }
+  .mono { font-family: "Geist Mono", ui-monospace, monospace; }
+  .lime { color: var(--lime); }
+
+  /* chrome shared by every slide */
+  .topbar, .footer {
+    position: absolute;
+    left: 96px;
+    right: 96px;
+    display: flex;
+    justify-content: space-between;
+    font-family: "Geist Mono", monospace;
+    font-size: 18px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--dim);
+  }
+  .topbar { top: 56px; }
+  .footer { bottom: 52px; }
+  .glow {
+    position: absolute;
+    width: 1100px;
+    height: 1100px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(163, 230, 53, 0.13), transparent 62%);
+    pointer-events: none;
+  }
+  .grid-bg {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 96px 96px;
+    mask-image: radial-gradient(ellipse at 30% 40%, #000 10%, transparent 70%);
+    opacity: 0.5;
+  }
+
+  /* cover */
+  .cover-body {
+    position: absolute;
+    left: 96px;
+    right: 96px;
+    top: 230px;
+  }
+  .eyebrow {
+    font-family: "Geist Mono", monospace;
+    font-size: 22px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--lime);
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
+  .eyebrow::before {
+    content: "";
+    width: 56px;
+    height: 2px;
+    background: var(--lime);
+  }
+  .cover-title {
+    margin-top: 40px;
+    font-size: 224px;
+    font-weight: 700;
+    line-height: 0.82;
+    letter-spacing: -0.045em;
+    text-transform: uppercase;
+  }
+  .cover-title span { color: var(--lime); }
+  .cover-meta {
+    position: absolute;
+    left: 96px;
+    right: 96px;
+    bottom: 140px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+  .cover-name { font-size: 46px; font-weight: 600; letter-spacing: -0.02em; }
+  .cover-role { margin-top: 10px; font-size: 28px; color: var(--muted); }
+  .cover-stack {
+    text-align: right;
+    font-family: "Geist Mono", monospace;
+    font-size: 20px;
+    line-height: 1.7;
+    color: var(--muted);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  /* index */
+  .index-head {
+    position: absolute;
+    left: 96px;
+    top: 150px;
+    width: 560px;
+  }
+  .h2 {
+    margin-top: 28px;
+    font-size: 92px;
+    font-weight: 700;
+    line-height: 0.9;
+    letter-spacing: -0.04em;
+    text-transform: uppercase;
+  }
+  .lede {
+    margin-top: 36px;
+    font-size: 26px;
+    line-height: 1.55;
+    color: var(--muted);
+  }
+  .index-list {
+    position: absolute;
+    left: 780px;
+    right: 96px;
+    top: 150px;
+    list-style: none;
+    border-top: 1px solid var(--line);
+  }
+  .index-list li {
+    display: grid;
+    grid-template-columns: 96px 1fr auto;
+    align-items: baseline;
+    padding: 17px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .index-list .n { font-family: "Geist Mono", monospace; font-size: 22px; color: var(--lime); }
+  .index-list .t { font-size: 36px; font-weight: 600; letter-spacing: -0.02em; }
+  .index-list .t small {
+    display: block;
+    margin-top: 4px;
+    font-size: 20px;
+    font-weight: 400;
+    color: var(--muted);
+    letter-spacing: 0;
+  }
+  .index-list .c {
+    font-family: "Geist Mono", monospace;
+    font-size: 17px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--dim);
+  }
+
+  /* project */
+  .bignum {
+    position: absolute;
+    left: 62px;
+    bottom: -96px;
+    font-size: 440px;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.06em;
+    color: rgba(255, 255, 255, 0.018);
+  }
+  .info {
+    position: absolute;
+    left: 96px;
+    top: 150px;
+    width: 640px;
+  }
+  .tag {
+    display: inline-flex;
+    gap: 14px;
+    align-items: center;
+    font-family: "Geist Mono", monospace;
+    font-size: 18px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .tag b { color: var(--lime); font-weight: 500; }
+  .tag i {
+    font-style: normal;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 6px 16px;
+  }
+  .title {
+    margin-top: 30px;
+    font-size: 76px;
+    font-weight: 700;
+    line-height: 0.92;
+    letter-spacing: -0.035em;
+    text-transform: uppercase;
+  }
+  .title span { display: block; color: var(--lime); font-size: 0.5em; letter-spacing: -0.01em; margin-top: 14px; }
+  .tagline {
+    margin-top: 28px;
+    font-size: 27px;
+    line-height: 1.45;
+    color: #cbd5e1;
+  }
+  .points {
+    margin-top: 34px;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .points li {
+    position: relative;
+    padding-left: 34px;
+    font-size: 21px;
+    line-height: 1.45;
+    color: var(--muted);
+  }
+  .points li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 12px;
+    width: 16px;
+    height: 2px;
+    background: var(--lime);
+  }
+  .stack {
+    margin-top: 36px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .stack span {
+    font-family: "Geist Mono", monospace;
+    font-size: 16px;
+    letter-spacing: 0.02em;
+    color: #d9f99d;
+    background: rgba(163, 230, 53, 0.08);
+    border: 1px solid rgba(163, 230, 53, 0.22);
+    border-radius: 999px;
+    padding: 7px 15px;
+  }
+  .shot {
+    position: absolute;
+    left: 816px;
+    top: 150px;
+    width: 1200px;
+    border-radius: 18px 0 0 18px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-right: 0;
+    box-shadow: 0 40px 120px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(0, 0, 0, 0.4);
+    overflow: hidden;
+  }
+  .shot-bar {
+    height: 52px;
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    padding: 0 22px;
+    border-bottom: 1px solid var(--line);
+  }
+  .dots { display: flex; gap: 9px; }
+  .dots i { width: 13px; height: 13px; border-radius: 50%; background: #2c2c34; }
+  .url {
+    flex: 0 0 560px;
+    height: 30px;
+    border-radius: 8px;
+    background: #0f0f13;
+    display: flex;
+    align-items: center;
+    padding: 0 16px;
+    font-family: "Geist Mono", monospace;
+    font-size: 15px;
+    color: var(--dim);
+  }
+  .url::before { content: "\1F512\FE0E"; margin-right: 10px; font-size: 12px; opacity: 0.6; }
+  .shot img {
+    display: block;
+    width: 1200px;
+    height: 675px;
+    object-fit: cover;
+    object-position: top center;
+  }
+  .link {
+    position: absolute;
+    left: 816px;
+    top: 905px;
+    font-family: "Geist Mono", monospace;
+    font-size: 20px;
+    color: var(--muted);
+    letter-spacing: 0.02em;
+  }
+  a { color: inherit; text-decoration: none; }
+  .link b { color: var(--lime); font-weight: 500; margin-right: 12px; }
+  .link em { font-style: normal; color: var(--dim); margin: 0 14px; }
+
+  /* closing */
+  .close-body { position: absolute; left: 96px; right: 96px; top: 230px; }
+  .close-title {
+    margin-top: 40px;
+    font-size: 168px;
+    font-weight: 700;
+    line-height: 0.84;
+    letter-spacing: -0.045em;
+    text-transform: uppercase;
+  }
+  .close-title span { color: var(--lime); }
+  .contacts {
+    position: absolute;
+    left: 96px;
+    right: 96px;
+    bottom: 140px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    border-top: 1px solid var(--line);
+  }
+  .contacts div { padding: 28px 0 0; }
+  .contacts dt {
+    font-family: "Geist Mono", monospace;
+    font-size: 17px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--dim);
+  }
+  .contacts dd { margin-top: 12px; font-size: 27px; color: var(--text); line-height: 1.5; }
+</style>
+  </head>
+  <body>
+    <!-- 01 · Cover -->
+    <section class="slide">
+      <div class="grid-bg"></div>
+      <div class="glow" style="right:-300px;top:-360px"></div>
+      <div class="topbar">
+        <span>Portfolio — 2026</span><span>Vyan Insya Nur Muhammad</span>
+      </div>
+      <div class="cover-body">
+        <div class="eyebrow">Selected Works</div>
+        <h1 class="cover-title">
+          Frontend
+          <br>
+          <span>Engineer.</span>
+        </h1>
+      </div>
+      <div class="cover-meta">
+        <div>
+          <div class="cover-name">Vyan Insya Nur Muhammad</div>
+          <div class="cover-role">
+            3+ years building responsive, motion-rich web apps · Central Java,
+            Indonesia
+          </div>
+        </div>
+        <div class="cover-stack">
+          Next.js · React · SvelteKit
+          <br>
+          TypeScript · Tailwind · GSAP
+          <br>
+          Hono · Bun · Three.js
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 · Index -->
+    <section class="slide">
+      <div class="glow" style="left:-520px;bottom:-560px"></div>
+      <div class="topbar">
+        <span>Index</span><span>Selected Works</span>
+      </div>
+      <div class="index-head">
+        <div class="eyebrow">07 Projects</div>
+        <h2 class="h2">
+          What I've
+          <br>
+          <span class="lime">built.</span>
+        </h2>
+        <p class="lede">
+          From production dashboards serving hundreds of users to concept brands
+          and a multiplayer game inside Discord — each one designed, built and
+          shipped end to end.
+        </p>
+      </div>
+      <ol class="index-list">
+        <li>
+          <span class="n">01</span><span class="t"
+            >Habitat Ecosystem<small
+              >Smart venue operations, six platforms</small
+            ></span
+          ><span class="c">Production</span>
+        </li>
+        <li>
+          <span class="n">02</span><span class="t"
+            >Gavra<small>Trading education platform</small></span
+          ><span class="c">Production</span>
+        </li>
+        <li>
+          <span class="n">03</span><span class="t"
+            >BNI Rise<small>Community dashboard, full stack</small></span
+          ><span class="c">Production</span>
+        </li>
+        <li>
+          <span class="n">04</span><span class="t"
+            >Malc Books<small>Digital bookstore &amp; 3D reader</small></span
+          ><span class="c">Concept</span>
+        </li>
+        <li>
+          <span class="n">05</span><span class="t"
+            >Koffee<small
+              >Specialty coffee brand &amp; landing page</small
+            ></span
+          ><span class="c">Concept</span>
+        </li>
+        <li>
+          <span class="n">06</span><span class="t"
+            >Kokoh Garage<small>Custom motorcycle workshop site</small></span
+          ><span class="c">Concept</span>
+        </li>
+        <li>
+          <span class="n">07</span><span class="t"
+            >Konohapoly<small>Multiplayer board game on Discord</small></span
+          ><span class="c">Live Game</span>
+        </li>
+      </ol>
+      <div class="footer">
+        <span>Vyan Insya Nur Muhammad</span><span>02</span>
+      </div>
+    </section>
+
+    <!-- 03 · Habitat -->
+    <section class="slide">
+      <div class="bignum">01</div>
+      <div class="glow" style="right:-420px;top:-420px"></div>
+      <div class="topbar">
+        <span>01 / 07</span><span>Selected Works</span>
+      </div>
+      <div class="info">
+        <div class="tag">
+          <b>Production</b><i>Web Platforms</i>
+        </div>
+        <h2 class="title">
+          Habitat<span>Ecosystem</span>
+        </h2>
+        <p class="tagline">
+          One digital ecosystem, six connected platforms for running smart
+          venues.
+        </p>
+        <ul class="points">
+          <li>
+            Smart kiosk, photobox, vending machine, POS, management dashboard
+            and customer booking — built as one system
+          </li>
+          <li>
+            Real-time multi-location monitoring so operators track every site at
+            once
+          </li>
+          <li>
+            Responsive interfaces with consistent UX across every touchpoint and
+            device
+          </li>
+        </ul>
+        <div class="stack">
+          <span>Next.js</span><span>TypeScript</span><span
+            >Tailwind CSS</span
+          ><span>Bootstrap</span><span>Shadcn/UI</span>
+        </div>
+      </div>
+      <figure class="shot">
+        <div class="shot-bar">
+          <div class="dots">
+            <i></i><i></i><i></i>
+          </div>
+          <div class="url">habitat.id</div>
+        </div>
+        <img
+          src="../../public/habitat-ecosystem-smart-venue.png"
+          alt="Habitat Ecosystem website"
+        >
+      </figure>
+      <div class="link">
+        <b>↗</b><a href="https://habitat.id/">habitat.id</a>
+      </div>
+      <div class="footer">
+        <span>Vyan Insya Nur Muhammad</span><span>03</span>
+      </div>
+    </section>
+
+    <!-- 04 · Gavra -->
+    <section class="slide">
+      <div class="bignum">02</div>
+      <div class="glow" style="right:-420px;top:-420px"></div>
+      <div class="topbar">
+        <span>02 / 07</span><span>Selected Works</span>
+      </div>
+      <div class="info">
+        <div class="tag">
+          <b>Production</b><i>EdTech</i>
+        </div>
+        <h2 class="title">
+          Gavra<span>Trading Education</span>
+        </h2>
+        <p class="tagline">
+          A community-driven platform connecting trading educators with
+          learners.
+        </p>
+        <ul class="points">
+          <li>
+            Course management dashboard for content upload, student enrolment
+            and products
+          </li>
+          <li>
+            User analytics on engagement, course completion rates and learning
+            patterns
+          </li>
+          <li>Scalable architecture with lean client state in Zustand</li>
+        </ul>
+        <div class="stack">
+          <span>Next.js</span><span>React</span><span>TypeScript</span><span
+            >Zustand</span
+          ><span>Tailwind CSS</span>
+        </div>
+      </div>
+      <figure class="shot">
+        <div class="shot-bar">
+          <div class="dots">
+            <i></i><i></i><i></i>
+          </div>
+          <div class="url">gavrainvest.co.id</div>
+        </div>
+        <img
+          src="../../public/gavra-trading-education-platform.png"
+          alt="Gavra trading education platform"
+        >
+      </figure>
+      <div class="link">
+        <b>↗</b><a href="https://gavrainvest.co.id/">gavrainvest.co.id</a>
+      </div>
+      <div class="footer">
+        <span>Vyan Insya Nur Muhammad</span><span>04</span>
+      </div>
+    </section>
+
+    <!-- 05 · BNI Rise -->
+    <section class="slide">
+      <div class="bignum">03</div>
+      <div class="glow" style="right:-420px;top:-420px"></div>
+      <div class="topbar">
+        <span>03 / 07</span><span>Selected Works</span>
+      </div>
+      <div class="info">
+        <div class="tag">
+          <b>Production</b><i>Full Stack</i>
+        </div>
+        <h2 class="title">
+          BNI Rise<span>Community Dashboard</span>
+        </h2>
+        <p class="tagline">
+          A full-stack community platform with analytics serving
+          <span class="lime">500+ active users</span>.
+        </p>
+        <ul class="points">
+          <li>Member directory, event management and analytics dashboards</li>
+          <li>
+            RESTful APIs and relational schemas designed with Prisma on MySQL
+          </li>
+          <li>
+            Authentication and role-based access control for admins and members
+          </li>
+        </ul>
+        <div class="stack">
+          <span>Next.js</span><span>TypeScript</span><span
+            >Tailwind CSS</span
+          ><span>Shadcn/UI</span><span>Express.js</span><span>Prisma</span><span
+            >MySQL</span
+          >
+        </div>
+      </div>
+      <figure class="shot">
+        <div class="shot-bar">
+          <div class="dots">
+            <i></i><i></i><i></i>
+          </div>
+          <div class="url">bnirise.com</div>
+        </div>
+        <img
+          src="../../public/bni-rise-community-dashboard.png"
+          alt="BNI Rise community dashboard"
+        >
+      </figure>
+      <div class="link">
+        <b>↗</b><a href="https://bnirise.com/">bnirise.com</a>
+      </div>
+      <div class="footer">
+        <span>Vyan Insya Nur Muhammad</span><span>05</span>
+      </div>
+    </section>
+
+    <!-- 06 · Malc Books -->
+    <section class="slide">
+      <div class="bignum">04</div>
+      <div class="glow" style="right:-420px;top:-420px"></div>
+      <div class="topbar">
+        <span>04 / 07</span><span>Selected Works</span>
+      </div>
+      <div class="info">
+        <div class="tag">
+          <b>Concept</b><i>Design + Build</i>
+        </div>
+        <h2 class="title">
+          Malc Books<span>Digital Bookstore &amp; Reader</span>
+        </h2>
+        <p class="tagline">
+          A reading club for eBooks and audiobooks, with a reader that turns
+          pages like a real book.
+        </p>
+        <ul class="points">
+          <li>
+            Orbiting-cover hero and a CSS 3D hardcover that opens as you scroll
+          </li>
+          <li>Catalogue with live search, filters and multi-mode grouping</li>
+          <li>
+            Member dashboard with a 14-day reading streak; reader with 3D
+            page-flip and scroll modes
+          </li>
+          <li>
+            Bun + Turborepo monorepo: SvelteKit SSR (EN/ID), shared UI package,
+            Hono API
+          </li>
+        </ul>
+        <div class="stack">
+          <span>SvelteKit</span><span>TypeScript</span><span
+            >Tailwind CSS</span
+          ><span>GSAP</span><span>Lenis</span><span>Hono</span><span
+            >Turborepo</span
+          >
+        </div>
+      </div>
+      <figure class="shot">
+        <div class="shot-bar">
+          <div class="dots">
+            <i></i><i></i><i></i>
+          </div>
+          <div class="url">malc-books.vercel.app</div>
+        </div>
+        <img
+          src="../../public/malc-books-digital-bookstore.jpg"
+          alt="Malc Books digital bookstore"
+        >
+      </figure>
+      <div class="link">
+        <b>↗</b><a href="https://malc-books.vercel.app/"
+          >malc-books.vercel.app</a
+        >
+      </div>
+      <div class="footer">
+        <span>Vyan Insya Nur Muhammad</span><span>06</span>
+      </div>
+    </section>
+
+    <!-- 07 · Koffee -->
+    <section class="slide">
+      <div class="bignum">05</div>
+      <div class="glow" style="right:-420px;top:-420px"></div>
+      <div class="topbar">
+        <span>05 / 07</span><span>Selected Works</span>
+      </div>
+      <div class="info">
+        <div class="tag">
+          <b>Concept</b><i>Brand + Web</i>
+        </div>
+        <h2 class="title">
+          Koffee<span>Specialty Coffee Roasters</span>
+        </h2>
+        <p class="tagline">
+          A coffee brand made end to end: identity, packaging and an editorial
+          landing page.
+        </p>
+        <ul class="points">
+          <li>Visual identity and origin-series packaging</li>
+          <li>Hero with three synced video slides and shared audio control</li>
+          <li>
+            3D depth-vortex taste quiz, history constellation and a mural drawn
+            stroke by stroke on canvas
+          </li>
+          <li>
+            EN/ID dictionaries per feature, Svelte 5 rune stores, Zod forms, PWA
+            and SEO
+          </li>
+        </ul>
+        <div class="stack">
+          <span>SvelteKit</span><span>TypeScript</span><span
+            >Tailwind CSS</span
+          ><span>GSAP</span><span>Lenis</span><span>Zod</span><span
+            >TanStack Form</span
+          >
+        </div>
+      </div>
+      <figure class="shot">
+        <div class="shot-bar">
+          <div class="dots">
+            <i></i><i></i><i></i>
+          </div>
+          <div class="url">koffee-liard.vercel.app</div>
+        </div>
+        <img
+          src="../../public/koffee-specialty-coffee-roasters.jpg"
+          alt="Koffee specialty coffee landing page"
+        >
+      </figure>
+      <div class="link">
+        <b>↗</b><a href="https://koffee-liard.vercel.app/"
+          >koffee-liard.vercel.app</a
+        >
+      </div>
+      <div class="footer">
+        <span>Vyan Insya Nur Muhammad</span><span>07</span>
+      </div>
+    </section>
+
+    <!-- 08 · Kokoh Garage -->
+    <section class="slide">
+      <div class="bignum">06</div>
+      <div class="glow" style="right:-420px;top:-420px"></div>
+      <div class="topbar">
+        <span>06 / 07</span><span>Selected Works</span>
+      </div>
+      <div class="info">
+        <div class="tag">
+          <b>Concept</b><i>Motion Web</i>
+        </div>
+        <h2 class="title">
+          Kokoh Garage<span>Custom Motorcycle Workshop</span>
+        </h2>
+        <p class="tagline">
+          A bilingual, motion-rich site for a custom build and fabrication shop
+          in Bandung.
+        </p>
+        <ul class="points">
+          <li>
+            Variable-font weight hover, brand cursor follower and full-cover
+            route transitions
+          </li>
+          <li>
+            Scroll-pinned crew reel with die-cut role stickers and a
+            before/after build slider
+          </li>
+          <li>Image-trail footer of motorcycle brand stickers</li>
+          <li>
+            Feature-based SvelteKit app with locale routing and fluid 1920px
+            scaling
+          </li>
+        </ul>
+        <div class="stack">
+          <span>SvelteKit</span><span>TypeScript</span><span
+            >Tailwind CSS</span
+          ><span>GSAP</span><span>Lenis</span><span>HLS.js</span>
+        </div>
+      </div>
+      <figure class="shot">
+        <div class="shot-bar">
+          <div class="dots">
+            <i></i><i></i><i></i>
+          </div>
+          <div class="url">kokoh-garage.vercel.app</div>
+        </div>
+        <img
+          src="../../public/kokoh-garage-custom-motorcycle-workshop.png"
+          alt="Kokoh Garage workshop website"
+        >
+      </figure>
+      <div class="link">
+        <b>↗</b><a href="https://kokoh-garage.vercel.app/"
+          >kokoh-garage.vercel.app</a
+        >
+      </div>
+      <div class="footer">
+        <span>Vyan Insya Nur Muhammad</span><span>08</span>
+      </div>
+    </section>
+
+    <!-- 09 · Konohapoly -->
+    <section class="slide">
+      <div class="bignum">07</div>
+      <div class="glow" style="right:-420px;top:-420px"></div>
+      <div class="topbar">
+        <span>07 / 07</span><span>Selected Works</span>
+      </div>
+      <div class="info">
+        <div class="tag">
+          <b>Live Game</b><i>Multiplayer</i>
+        </div>
+        <h2 class="title">
+          Konohapoly<span>Discord Activity</span>
+        </h2>
+        <p class="tagline">
+          A 2–6 player property-trading board game, played inside Discord voice
+          channels or the browser.
+        </p>
+        <ul class="points">
+          <li>
+            Isometric voxel board in React Three Fiber with auctions, private
+            rooms and a leaderboard
+          </li>
+          <li>
+            Authoritative Bun server (Hono + WebSocket) with cryptographic dice,
+            HMAC guest sessions and rate limiting
+          </li>
+          <li>Redis snapshots for crash recovery</li>
+          <li>
+            One pure rules engine shared by server, bots, tests and a Monte
+            Carlo balance simulator
+          </li>
+        </ul>
+        <div class="stack">
+          <span>React</span><span>Three.js</span><span>TypeScript</span><span
+            >Bun</span
+          ><span>Hono</span><span>WebSocket</span><span>Discord SDK</span>
+        </div>
+      </div>
+      <figure class="shot">
+        <div class="shot-bar">
+          <div class="dots">
+            <i></i><i></i><i></i>
+          </div>
+          <div class="url">konohapoly.kursigoyang.net</div>
+        </div>
+        <img
+          src="../../public/konohapoly-discord-activity.png"
+          alt="Konohapoly board game"
+        >
+      </figure>
+      <div class="link">
+        <b>↗</b><a href="https://konohapoly.kursigoyang.net/"
+          >konohapoly.kursigoyang.net</a
+        ><em>/</em><a href="https://discord.com/activities/1562451254016348273"
+          >Play on Discord</a
+        >
+      </div>
+      <div class="footer">
+        <span>Vyan Insya Nur Muhammad</span><span>09</span>
+      </div>
+    </section>
+
+    <!-- 10 · Contact -->
+    <section class="slide">
+      <div class="grid-bg"></div>
+      <div class="glow" style="right:-300px;top:-360px"></div>
+      <div class="topbar">
+        <span>Contact</span><span
+          >Open to remote work or relocation to Jakarta</span
+        >
+      </div>
+      <div class="close-body">
+        <div class="eyebrow">Let's work together</div>
+        <h2 class="close-title">
+          Got a project
+          <br>
+          in <span>mind?</span>
+        </h2>
+      </div>
+      <dl class="contacts">
+        <div>
+          <dt>Portfolio</dt>
+          <dd>
+            <a href="https://vyaninsyanurmuhammad.vercel.app/"
+              >vyaninsyanurmuhammad.vercel.app</a
+            >
+          </dd>
+        </div>
+        <div>
+          <dt>LinkedIn</dt>
+          <dd>
+            <a href="https://www.linkedin.com/in/vyaninsyanurmuhammad/"
+              >/in/vyaninsyanurmuhammad</a
+            >
+          </dd>
+        </div>
+        <div>
+          <dt>GitHub</dt>
+          <dd>
+            <a href="https://github.com/vyaninsyanurmuhammad"
+              >github.com/vyaninsyanurmuhammad</a
+            >
+          </dd>
+        </div>
+      </dl>
+    </section>
+
+    <script>
+  // Preview one slide with ?s=N (used for PNG checks); printing ignores this.
+  const only = new URLSearchParams(location.search).get("s");
+  if (only) {
+    document.querySelectorAll(".slide").forEach((el, i) => {
+      if (String(i + 1) !== only) el.style.display = "none";
+    });
+  }
+</script>
+  </body>
+</html>
