@@ -42,6 +42,27 @@ export const portfolioCatalogItems: PortfolioCatalogItem[] = [
     featured: true,
   },
   {
+    slug: "malc-books-digital-bookstore",
+    image: "/malc-books-digital-bookstore.jpg",
+    title: "Malc Books — Digital Bookstore & Reader",
+    description:
+      "Designed and built a concept digital bookstore and reading club for eBooks and audiobooks, with a fully fictional Indonesian catalogue and its own monochrome obsidian identity across dark, light, and sepia reading themes. Delivered a cinematic orbiting-cover hero, a scroll-driven CSS 3D hardcover that opens on scroll, a catalogue with live search, filters, and multi-mode grouping, and a member area with a 14-day reading-streak dashboard. Built a full-screen reader with a 3D page-flip mode and a scroll mode, bookmarks, and text settings. Structured as a Bun + Turborepo monorepo with a SvelteKit SSR storefront in English and Indonesian, a shared UI package, and a Hono API, deployed on Vercel.",
+    href: ["https://malc-books.vercel.app/"],
+    tools: [
+      "SvelteKit",
+      "Svelte",
+      "TypeScript",
+      "Tailwind CSS",
+      "GSAP",
+      "Lenis",
+      "Hono",
+      "Turborepo",
+      "Bun",
+      "Vercel",
+    ],
+    featured: false,
+  },
+  {
     slug: "kokoh-garage-custom-motorcycle-workshop",
     image: "/kokoh-garage-custom-motorcycle-workshop.png",
     title: "Kokoh Garage — Custom Motorcycle Workshop",
