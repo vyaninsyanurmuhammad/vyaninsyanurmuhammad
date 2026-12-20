@@ -11,7 +11,7 @@ const ProjectArchiveCard = ({
 }: ProjectItem) => (
   <Link className="block" href={getCatalogItemPath(slug)}>
     <div className="group hover:!opacity-100 relative flex flex-col items-start gap-6 group-hover/list:opacity-50 sm:flex-row">
-      <div className="-inset-4 absolute z-0 rounded-xl bg-lime-400/10 opacity-0 backdrop-blur-md duration-200 group-hover:opacity-100" />
+      <div className="-inset-x-2.5 -inset-y-4 absolute z-0 rounded-xl bg-lime-400/10 opacity-0 backdrop-blur-md duration-200 group-hover:opacity-100" />
 
       <div className="z-10 flex flex-col items-start gap-4">
         <div className="flex flex-row items-end gap-3 group-hover:items-start">

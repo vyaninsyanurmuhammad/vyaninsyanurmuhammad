@@ -35,7 +35,7 @@ const WorkCard = ({
         rel="noopener noreferrer"
         target="_blank"
       >
-        <div className="-inset-4 absolute z-0 rounded-xl bg-lime-400/10 opacity-0 backdrop-blur-md duration-200 group-hover:opacity-100" />
+        <div className="-inset-x-2.5 -inset-y-4 absolute z-0 rounded-xl bg-lime-400/10 opacity-0 backdrop-blur-md duration-200 group-hover:opacity-100" />
 
         <div className="z-10 flex flex-col gap-4">
           <div className="flex flex-col gap-0">
