@@ -137,8 +137,49 @@
   overflow: hidden;
 }
 
+/* First reveal: plays without JavaScript. PageTransition then sets
+   data-transition-ready, which ends it and leaves the overlay to GSAP. */
+[data-transition-wrap]:not([data-transition-ready]) {
+  animation:
+    transition-backdrop 1ms linear 180ms both,
+    transition-hide 1ms linear 1130ms forwards;
+}
+
+[data-transition-wrap]:not([data-transition-ready]) path {
+  /* Total length of TRANSITION_SVG_PATH, rounded up. */
+  stroke-dasharray: 5107;
+  animation: transition-reveal 950ms cubic-bezier(0.45, 0, 0.55, 1) 180ms both;
+}
+
 [data-transition-wrap][data-transition-ready] {
+  visibility: hidden;
   background-color: transparent;
+}
+
+@keyframes transition-backdrop {
+  from {
+    background-color: #a3e635;
+  }
+  to {
+    background-color: transparent;
+  }
+}
+
+@keyframes transition-hide {
+  to {
+    visibility: hidden;
+  }
+}
+
+@keyframes transition-reveal {
+  from {
+    stroke-width: 42%;
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-width: 4%;
+    stroke-dashoffset: -5107;
+  }
 }
 
 .transition__shape {

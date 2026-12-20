@@ -1,8 +1,5 @@
 "use client";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowRight } from "lucide-react";
-import { AnimatePresence, motion } from "motion/react";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
@@ -25,7 +22,8 @@ import {
   works,
 } from "./data";
 
-gsap.registerPlugin(ScrollTrigger);
+const PANEL_CLASS_NAME =
+  "absolute inset-x-0 top-0 transition-[opacity,visibility] duration-300";
 
 export default function Home() {
   const container = useRef<HTMLDivElement | null>(null);
@@ -250,105 +248,61 @@ export default function Home() {
               </p>
             </div>
             <div className="pointer-events-none absolute inset-0 hidden md:block">
-              <AnimatePresence>
-                {isActive === "work" && (
-                  <motion.div
-                    animate={{ opacity: 1 }}
-                    className="relative flex h-fit w-full flex-col gap-6"
-                    exit={{ opacity: 0 }}
-                    initial={{ opacity: 0 }}
-                  >
-                    <div className="relative h-80 w-full">
-                      <Image
-                        alt="job-experience"
-                        className="!w-[80%]"
-                        fill
-                        sizes="100%"
-                        src={"/job-experience.svg"}
-                        style={{ filter: "invert(100%)" }}
-                      />
-                    </div>
+              <div
+                className={cn(
+                  PANEL_CLASS_NAME,
+                  "flex h-fit w-full flex-col gap-6",
+                  isActive !== "work" && "invisible opacity-0"
+                )}
+              >
+                <div className="relative h-80 w-full">
+                  <Image
+                    alt="job-experience"
+                    className="!w-[80%]"
+                    fill
+                    sizes="100%"
+                    src={"/job-experience.svg"}
+                    style={{ filter: "invert(100%)" }}
+                  />
+                </div>
 
-                    <p className="text-slate-400 text-xl">
-                      "Design is not just what it looks like and feels like.
-                      <br />
-                      Design is how it works" -{" "}
-                      <span className="text-lime-400 text-xl">Steve Jobs</span>
-                    </p>
-                  </motion.div>
+                <p className="text-slate-400 text-xl">
+                  "Design is not just what it looks like and feels like.
+                  <br />
+                  Design is how it works" -{" "}
+                  <span className="text-lime-400 text-xl">Steve Jobs</span>
+                </p>
+              </div>
+              <p
+                className={cn(
+                  PANEL_CLASS_NAME,
+                  "z-10 text-start font-semibold text-6xl text-white uppercase leading-[0.8] xl:text-6xl 2xl:text-7xl",
+                  isActive !== "project" && "invisible opacity-0"
                 )}
-                {isActive === "project" && (
-                  <motion.p
-                    animate={{ opacity: 1 }}
-                    className="relative z-10 text-start font-semibold text-6xl text-white uppercase leading-[0.8] xl:text-6xl 2xl:text-7xl"
-                    exit={{ opacity: 0 }}
-                    initial={{ opacity: 0 }}
-                  >
-                    Making
-                    <br />
-                    <span className="text-lime-500">
-                      Good
-                      <br />
-                      Shit
-                    </span>
-                    <br />
-                    Since
-                    <br />
-                    2021
-                  </motion.p>
+              >
+                Making
+                <br />
+                <span className="text-lime-500">
+                  Good
+                  <br />
+                  Shit
+                </span>
+                <br />
+                Since
+                <br />
+                2021
+              </p>
+              <p
+                className={cn(
+                  PANEL_CLASS_NAME,
+                  "z-10 text-start font-semibold text-6xl text-white uppercase leading-[0.8] xl:text-6xl 2xl:text-7xl",
+                  isActive !== "catalog" && "invisible opacity-0"
                 )}
-                {isActive === "catalog" && (
-                  <motion.p
-                    animate={{ opacity: 1 }}
-                    className="relative z-10 text-start font-semibold text-6xl text-white uppercase leading-[0.8] xl:text-6xl 2xl:text-7xl"
-                    exit={{ opacity: 0 }}
-                    initial={{ opacity: 0 }}
-                  >
-                    Project
-                    <br />
-                    <span className="text-lime-500">Catalog</span>
-                  </motion.p>
-                )}
-                {isActive === "education" && (
-                  <motion.div
-                    animate={{ opacity: 1 }}
-                    className="flex flex-col gap-6"
-                    exit={{ opacity: 0 }}
-                    initial={{ opacity: 0 }}
-                  >
-                    <p className="text-slate-400 text-xl">
-                      Education background highlighting key achievements and
-                      coursework.
-                    </p>
-                  </motion.div>
-                )}
-                {isActive === "skills" && (
-                  <motion.div
-                    animate={{ opacity: 1 }}
-                    className="flex flex-col gap-6"
-                    exit={{ opacity: 0 }}
-                    initial={{ opacity: 0 }}
-                  >
-                    <p className="text-slate-400 text-xl">
-                      Technical skills and expertise in various programming
-                      languages and frameworks.
-                    </p>
-                  </motion.div>
-                )}
-                {isActive === "certificates" && (
-                  <motion.div
-                    animate={{ opacity: 1 }}
-                    className="flex flex-col gap-6"
-                    exit={{ opacity: 0 }}
-                    initial={{ opacity: 0 }}
-                  >
-                    <p className="text-slate-400 text-xl">
-                      Certificates earned to validate professional knowledge and
-                      abilities.
-                    </p>
-                  </motion.div>
-                )}
-              </AnimatePresence>
+              >
+                Project
+                <br />
+                <span className="text-lime-500">Catalog</span>
+              </p>
             </div>
           </div>
           <div className="flex flex-col gap-8">
@@ -362,19 +316,15 @@ export default function Home() {
                   href={data.href}
                   key={`${index}-${data.title}`}
                 >
-                  <AnimatePresence>
-                    {isActive === data.href.replace("#", "") && (
-                      <motion.div
-                        animate={{ width: "48px", animation: "ease-in-out" }}
-                        className="h-0.5 bg-lime-400"
-                        exit={{ width: 0 }}
-                        initial={{ width: 0 }}
-                        transition={{
-                          ease: "easeInOut",
-                        }}
-                      />
+                  <span
+                    aria-hidden="true"
+                    className={cn(
+                      "h-0.5 bg-lime-400 transition-[width,margin] duration-300 ease-in-out",
+                      isActive === data.href.replace("#", "")
+                        ? "w-12"
+                        : "-mr-2 w-0"
                     )}
-                  </AnimatePresence>
+                  />
                   <p className="font-mono text-slate-100 text-sm uppercase group-[.active]:text-lime-400">
                     {data.title}
                   </p>
@@ -383,13 +333,9 @@ export default function Home() {
             </div>
             <div className="group/list flex items-center gap-4 text-slate-100">
               {contacts.map((data, index) => (
-                <motion.div
+                <div
                   className="group hover:!opacity-100 relative h-8 w-8 group-hover/list:opacity-50"
                   key={`${index}-${data.href}`}
-                  transition={{
-                    ease: "easeInOut",
-                    duration: 0.15,
-                  }}
                 >
                   <div className="-inset-2 absolute z-0 rounded-xl bg-lime-400/10 opacity-0 backdrop-blur-md duration-200 group-hover:opacity-100" />
                   <Link
@@ -399,7 +345,7 @@ export default function Home() {
                   >
                     {data.icon}
                   </Link>
-                </motion.div>
+                </div>
               ))}
             </div>
           </div>

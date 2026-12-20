@@ -1,6 +1,4 @@
 import type { Metadata } from "next";
-import { Suspense } from "react";
-import LoaderBrand from "@/components/brands/loader-brand";
 import JsonLd from "@/components/common/json-ld";
 import { contacts } from "@/features/home/data";
 import Home from "@/features/home/home";
@@ -67,9 +65,7 @@ export default function HomePage() {
   return (
     <>
       <JsonLd data={profileJsonLd} />
-      <Suspense fallback={<LoaderBrand />}>
-        <Home />
-      </Suspense>
+      <Home />
     </>
   );
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import Lenis from "lenis";
+import type Lenis from "lenis";
 import type React from "react";
 import { useEffect, useRef } from "react";
 import { TRANSITION_SCROLL_TOP_EVENT } from "@/lib/motion/page-transition";
@@ -30,49 +30,70 @@ export default function ScrollSmoothLayout({
       return;
     }
 
-    const lenis = new Lenis({
-      duration: LENIS_DEFAULT_DURATION,
-      easing: (t: number) =>
-        Math.min(1, LENIS_EASING_TARGET - 2 ** (LENIS_EASING_POWER * t)),
-      smoothWheel: true,
-      orientation: "vertical",
-    });
-    lenisRef.current = lenis;
+    let disposed = false;
+    let dispose: (() => void) | undefined;
 
-    // Mark html with lenis class for CSS compatibility (globals.css already handles this)
-    document.documentElement.classList.add("lenis");
-
-    // Dispatch a custom event so other hooks/components (like pointer glow) can sync with Lenis scroll
-    const onLenisScroll = (e: { scroll: number }) => {
-      window.dispatchEvent(
-        new CustomEvent("lenis-scroll", { detail: { scroll: e.scroll } })
-      );
-    };
-    lenis.on("scroll", onLenisScroll);
-
-    const onTransitionScrollTop = () => {
-      lenis.scrollTo(SCROLL_TOP_OFFSET, { immediate: true });
-    };
-    window.addEventListener(TRANSITION_SCROLL_TOP_EVENT, onTransitionScrollTop);
-
-    const raf = (time: number) => {
-      lenis.raf(time);
-      rafRef.current = requestAnimationFrame(raf);
-    };
-    rafRef.current = requestAnimationFrame(raf);
-
-    return () => {
-      if (rafRef.current) {
-        cancelAnimationFrame(rafRef.current);
+    const start = async () => {
+      const { default: LenisScroll } = await import("lenis");
+      if (disposed) {
+        return;
       }
-      window.removeEventListener(
+      const lenis = new LenisScroll({
+        duration: LENIS_DEFAULT_DURATION,
+        easing: (t: number) =>
+          Math.min(1, LENIS_EASING_TARGET - 2 ** (LENIS_EASING_POWER * t)),
+        smoothWheel: true,
+        orientation: "vertical",
+      });
+      lenisRef.current = lenis;
+
+      // Mark html with lenis class for CSS compatibility (globals.css already handles this)
+      document.documentElement.classList.add("lenis");
+
+      // Dispatch a custom event so other hooks/components (like pointer glow) can sync with Lenis scroll
+      const onLenisScroll = (e: { scroll: number }) => {
+        window.dispatchEvent(
+          new CustomEvent("lenis-scroll", { detail: { scroll: e.scroll } })
+        );
+      };
+      lenis.on("scroll", onLenisScroll);
+
+      const onTransitionScrollTop = () => {
+        lenis.scrollTo(SCROLL_TOP_OFFSET, { immediate: true });
+      };
+      window.addEventListener(
         TRANSITION_SCROLL_TOP_EVENT,
         onTransitionScrollTop
       );
-      lenis.off("scroll", onLenisScroll);
-      document.documentElement.classList.remove("lenis");
-      lenis.destroy();
-      lenisRef.current = null;
+
+      const raf = (time: number) => {
+        lenis.raf(time);
+        rafRef.current = requestAnimationFrame(raf);
+      };
+      rafRef.current = requestAnimationFrame(raf);
+
+      dispose = () => {
+        if (rafRef.current) {
+          cancelAnimationFrame(rafRef.current);
+        }
+        window.removeEventListener(
+          TRANSITION_SCROLL_TOP_EVENT,
+          onTransitionScrollTop
+        );
+        lenis.off("scroll", onLenisScroll);
+        document.documentElement.classList.remove("lenis");
+        lenis.destroy();
+        lenisRef.current = null;
+      };
+    };
+
+    start().catch(() => {
+      // Native scrolling keeps working when Lenis cannot be loaded.
+    });
+
+    return () => {
+      disposed = true;
+      dispose?.();
     };
   }, []);
 

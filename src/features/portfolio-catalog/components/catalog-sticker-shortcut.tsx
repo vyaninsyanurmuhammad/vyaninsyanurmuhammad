@@ -9,6 +9,8 @@ const archivo = Archivo({
   subsets: ["latin"],
   weight: "900",
   display: "swap",
+  // The sticker is hidden on mobile.
+  preload: false,
 });
 
 const STICKER_BG = "#a3e635";

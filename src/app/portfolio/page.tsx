@@ -1,6 +1,4 @@
 import type { Metadata } from "next";
-import { Suspense } from "react";
-import LoaderBrand from "@/components/brands/loader-brand";
 import JsonLd from "@/components/common/json-ld";
 import {
   getCatalogItemPath,
@@ -48,9 +46,7 @@ export default function PortfolioPage() {
   return (
     <>
       <JsonLd data={catalogJsonLd} />
-      <Suspense fallback={<LoaderBrand />}>
-        <PortfolioCatalog />
-      </Suspense>
+      <PortfolioCatalog />
     </>
   );
 }

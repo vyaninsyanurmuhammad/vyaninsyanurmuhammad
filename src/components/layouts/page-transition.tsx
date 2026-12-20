@@ -4,12 +4,8 @@ import { usePathname, useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef } from "react";
 import {
   createRevealScheduler,
-  playInitialTransitionReveal,
-  playRouteTransitionIn,
-  playRouteTransitionOut,
   prefersReducedMotion,
   type RevealScheduler,
-  resetActiveTransition,
   resolveInternalNavigationTarget,
   TRANSITION_FALLBACK_TIMEOUT_MS,
   TRANSITION_SCROLL_TOP_EVENT,
@@ -18,6 +14,12 @@ import {
 
 const SCROLL_TOP_Y = 0;
 const INITIAL_STROKE_WIDTH = 0;
+
+type TransitionAnimations =
+  typeof import("@/lib/motion/page-transition-animations");
+
+const loadAnimations = (): Promise<TransitionAnimations> =>
+  import("@/lib/motion/page-transition-animations");
 
 export default function PageTransition() {
   const pathname = usePathname();
@@ -29,6 +31,7 @@ export default function PageTransition() {
   const isMountedRef = useRef(true);
   const fallbackTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const schedulerRef = useRef<RevealScheduler | null>(null);
+  const animationsRef = useRef<TransitionAnimations | null>(null);
 
   const clearFallbackTimer = useCallback(() => {
     if (fallbackTimerRef.current !== null) {
@@ -45,12 +48,12 @@ export default function PageTransition() {
       onReveal: () => {
         isTransitioningRef.current = false;
         if (isMountedRef.current) {
-          playRouteTransitionIn(wrapRef.current);
+          animationsRef.current?.playRouteTransitionIn(wrapRef.current);
         }
       },
       onReset: () => {
         isTransitioningRef.current = false;
-        resetActiveTransition(wrapRef.current);
+        animationsRef.current?.resetActiveTransition(wrapRef.current);
       },
     });
   }
@@ -59,27 +62,31 @@ export default function PageTransition() {
     isMountedRef.current = true;
     const wrap = wrapRef.current;
 
-    const startInitialReveal = async () => {
-      try {
-        await document.fonts?.ready;
-      } catch {
-        // Ignore font readiness errors and reveal the page immediately.
-      }
+    // The first reveal is a CSS animation (globals.css), so it never waits for
+    // JavaScript. This only hands the overlay over to GSAP once it has ended.
+    const takeOverInitialReveal = async () => {
+      const running = wrap?.getAnimations({ subtree: true }) ?? [];
+      await Promise.allSettled(running.map(({ finished }) => finished));
       if (!isMountedRef.current) {
         return;
       }
-      playInitialTransitionReveal(wrap);
+      wrap?.setAttribute("data-transition-ready", "");
       initialDoneRef.current = true;
+      try {
+        animationsRef.current = await loadAnimations();
+      } catch {
+        // The click handler retries, and navigates without a sweep if it fails.
+      }
     };
 
-    startInitialReveal();
+    takeOverInitialReveal();
 
     return () => {
       isMountedRef.current = false;
       clearFallbackTimer();
       schedulerRef.current?.cancelPending();
       isTransitioningRef.current = false;
-      resetActiveTransition(wrap);
+      animationsRef.current?.resetActiveTransition(wrap);
     };
   }, [clearFallbackTimer]);
 
@@ -139,12 +146,13 @@ export default function PageTransition() {
         }
         schedulerRef.current.cancelPending();
         isTransitioningRef.current = false;
-        playRouteTransitionIn(wrapRef.current);
+        animationsRef.current?.playRouteTransitionIn(wrapRef.current);
       }, TRANSITION_FALLBACK_TIMEOUT_MS);
 
       const navigateAfterSweep = async () => {
         try {
-          await playRouteTransitionOut(wrapRef.current);
+          animationsRef.current ??= await loadAnimations();
+          await animationsRef.current.playRouteTransitionOut(wrapRef.current);
           if (!(isMountedRef.current && schedulerRef.current?.isPending())) {
             return;
           }
@@ -153,7 +161,8 @@ export default function PageTransition() {
           clearFallbackTimer();
           schedulerRef.current?.cancelPending();
           isTransitioningRef.current = false;
-          resetActiveTransition(wrapRef.current);
+          animationsRef.current?.resetActiveTransition(wrapRef.current);
+          router.push(targetPath);
         }
       };
 

@@ -20,6 +20,8 @@ const geistSans = Geist({
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
+  // Only small labels use it, so it must not compete with the heading font.
+  preload: false,
 });
 
 export const metadata: Metadata = {
