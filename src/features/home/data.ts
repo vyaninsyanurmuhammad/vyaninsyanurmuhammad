@@ -105,7 +105,7 @@ export const contacts: ContactLink[] = [
   },
   {
     type: "instagram",
-    href: "https://www.instagram.com/vyaninsyanurmuhamad/",
+    href: "https://www.instagram.com/vyaninsyanurmuhammad/",
   },
   { type: "x", href: "https://x.com/NurVyan" },
   { type: "discord", href: "https://discordapp.com/users/pororo8058" },

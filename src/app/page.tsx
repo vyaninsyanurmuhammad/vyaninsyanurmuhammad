@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
 
-const PROFILE_TYPES = ["github", "linkedin", "x"];
+const PROFILE_TYPES = ["github", "linkedin", "instagram", "x"];
 
 const profileJsonLd = {
   "@context": "https://schema.org",
