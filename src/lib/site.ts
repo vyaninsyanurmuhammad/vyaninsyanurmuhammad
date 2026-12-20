@@ -3,10 +3,12 @@ export const SITE_URL =
 
 export const SITE_NAME = "Vyan Insya Nur Muhammad";
 
+export const SITE_EMAIL = "vyaninsya.nurmuhammad@gmail.com";
+
 export const SITE_JOB_TITLE = "Frontend Engineer";
 
 export const SITE_DESCRIPTION =
-  "Portfolio of Vyan Insya Nur Muhammad, a Frontend Engineer from Central Java, Indonesia, building web apps with Next.js, React, and TypeScript.";
+  "Vyan Insya Nur Muhammad is a Frontend Engineer in Yogyakarta, Indonesia, building web apps with Next.js, React and TypeScript. Open to remote work.";
 
 export const getAbsoluteUrl = (path: string) =>
   new URL(path, SITE_URL).toString();

@@ -2,14 +2,15 @@
 
 # Hi, I'm Vyan
 
-**Frontend Engineer · Central Java, Indonesia**
+**Frontend Engineer · Yogyakarta, Indonesia**
 
 I build responsive, detail-oriented and motion-rich web apps with Next.js, React, SvelteKit and TypeScript.
 
 [Portfolio](https://vyaninsyanurmuhammad.vercel.app/) ·
 [Project Catalog](https://vyaninsyanurmuhammad.vercel.app/portfolio) ·
 [Portfolio Deck (PDF)](docs/portfolio-deck/Vyan_Insya_Nur_Muhammad_Portfolio.pdf) ·
-[LinkedIn](https://www.linkedin.com/in/vyaninsyanurmuhammad/)
+[LinkedIn](https://www.linkedin.com/in/vyaninsyanurmuhammad/) ·
+[Email](mailto:vyaninsya.nurmuhammad@gmail.com)
 
 </div>
 
@@ -18,7 +19,7 @@ I build responsive, detail-oriented and motion-rich web apps with Next.js, React
 ### About me
 
 - 3+ years building production web apps, from Figma to accessible, pixel-perfect UI.
-- Frontend Web Developer at [WIT.ID](https://wit.id/) since Sep 2024: a multi-platform ecosystem of dashboards, booking, POS, kiosk, vending and photobox apps with real-time multi-location monitoring.
+- Previously Frontend Web Developer at [WIT.ID](https://wit.id/) (Sep 2024 – Oct 2026): a multi-platform ecosystem of dashboards, booking, POS, kiosk, vending and photobox apps with real-time multi-location monitoring.
 - I own features end to end: REST API integration, complex state, WebSockets and Core Web Vitals.
 - Mentored 40+ students as an assistant lecturer in Serious Game at Universitas Muhammadiyah Yogyakarta.
 - Open to remote work or relocation to Jakarta.
@@ -44,7 +45,7 @@ Also: GSAP, Lenis, Hono, WebSocket, Zustand, Zod, TanStack Form, Shadcn/UI and T
     <td width="50%" valign="top">
       <a href="https://gavrainvest.co.id/"><img src="public/gavra-trading-education-platform.png" alt="Gavra trading education platform" /></a>
       <h4><a href="https://gavrainvest.co.id/">Gavra — Trading Education</a></h4>
-      A community-driven platform for trading educators and learners: course management dashboard and learning analytics.<br />
+      A trading education platform: member website with charts and a real-time forum, plus a dashboard for trainings and memberships.<br />
       <sub>Next.js · React · TypeScript · Zustand · Tailwind CSS</sub>
     </td>
   </tr>

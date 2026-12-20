@@ -1,5 +1,6 @@
 import { portfolioCatalogItems } from "@/features/portfolio-catalog/data";
 import type { PortfolioCatalogItem } from "@/features/portfolio-catalog/types/catalog-item";
+import { SITE_EMAIL } from "@/lib/site";
 
 export type NavItem = { title: string; href: string };
 
@@ -12,7 +13,16 @@ export type WorkItem = {
   tools: string[];
 };
 
-export type ProjectItem = Omit<PortfolioCatalogItem, "slug" | "featured">;
+export type ProjectItem = Pick<
+  PortfolioCatalogItem,
+  "slug" | "title" | "description" | "tools"
+>;
+
+export type FaqItem = {
+  question: string;
+  answer: string;
+  link?: { label: string; href: string };
+};
 
 export type ContactLink =
   | { type: "github"; href: string }
@@ -32,7 +42,7 @@ export const works: WorkItem[] = [
   {
     title: "Front End Web Developer",
     work: "WIT.ID",
-    period: "Sep 2024 – Present",
+    period: "Sep 2024 – Oct 2026",
     description:
       "Developed and maintained a multi-platform ecosystem of dashboard-centric web applications — management dashboard, booking system, POS, kiosk, vending, and photobox — using Next.js (App Router), React 18, TypeScript, Tailwind CSS, and Shadcn/UI. Built complex UI workflows including data tables, filters, forms, analytics views, and real-time status monitoring. Implemented secure authentication flows, protected routes, and WebSocket-based real-time updates for multi-location monitoring. Owned features end-to-end with backend engineers, optimized Core Web Vitals (LCP, CLS, TBT), and drove refactoring initiatives on legacy codebases.",
     href: "https://wit.id/",
@@ -84,7 +94,7 @@ export const works: WorkItem[] = [
 ];
 
 export const projects: ProjectItem[] = portfolioCatalogItems.map(
-  ({ slug, featured, ...rest }) => rest
+  ({ slug, title, description, tools }) => ({ slug, title, description, tools })
 );
 
 export const contacts: ContactLink[] = [
@@ -99,4 +109,28 @@ export const contacts: ContactLink[] = [
   },
   { type: "x", href: "https://x.com/NurVyan" },
   { type: "discord", href: "https://discordapp.com/users/pororo8058" },
+];
+
+export const faqs: FaqItem[] = [
+  {
+    question: "Is Vyan available for work?",
+    answer:
+      "Yes. Vyan Insya Nur Muhammad is open to remote roles, relocation to Jakarta, and freelance web projects.",
+  },
+  {
+    question: "Where is Vyan based, and in which time zone?",
+    answer:
+      "Vyan is based in Yogyakarta, Indonesia, and works in Western Indonesia Time (WIB, UTC+7).",
+  },
+  {
+    question: "What is Vyan's main stack?",
+    answer:
+      "Next.js, React, TypeScript and Tailwind CSS. Vyan also builds with SvelteKit and GSAP, and with Express.js, Hono and Prisma on the back end.",
+  },
+  {
+    question: "How can I contact Vyan?",
+    answer:
+      "Send an email, or a message on LinkedIn at linkedin.com/in/vyaninsyanurmuhammad.",
+    link: { label: SITE_EMAIL, href: `mailto:${SITE_EMAIL}` },
+  },
 ];

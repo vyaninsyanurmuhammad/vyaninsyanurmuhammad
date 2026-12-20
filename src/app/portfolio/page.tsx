@@ -2,13 +2,16 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import LoaderBrand from "@/components/brands/loader-brand";
 import JsonLd from "@/components/common/json-ld";
-import { portfolioCatalogItems } from "@/features/portfolio-catalog/data";
+import {
+  getCatalogItemPath,
+  portfolioCatalogItems,
+} from "@/features/portfolio-catalog/data";
 import PortfolioCatalog from "@/features/portfolio-catalog/portfolio-catalog";
 import { getAbsoluteUrl } from "@/lib/site";
 
-const PAGE_TITLE = "Web Development Portfolio";
+const PAGE_TITLE = "Portfolio & Case Studies";
 const PAGE_DESCRIPTION =
-  "Web projects by Vyan Insya Nur Muhammad: dashboards, e-commerce, education platforms, and games built with Next.js, React, SvelteKit, and TypeScript.";
+  "Web projects and case studies by Vyan Insya Nur Muhammad: dashboards, e-commerce and games built with Next.js, React, SvelteKit, and TypeScript.";
 
 export const metadata: Metadata = {
   title: PAGE_TITLE,
@@ -31,8 +34,8 @@ const catalogJsonLd = {
       item: {
         "@type": "CreativeWork",
         name: item.title,
-        description: item.description,
-        url: item.href.at(0),
+        description: item.summary,
+        url: getAbsoluteUrl(getCatalogItemPath(item.slug)),
         image: getAbsoluteUrl(item.image),
         keywords: item.tools.join(", "),
         contributor: { "@id": getAbsoluteUrl("/#person") },

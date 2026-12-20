@@ -1,3 +1,4 @@
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
@@ -24,7 +25,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: `${SITE_NAME} | ${SITE_JOB_TITLE}`,
+    default: `${SITE_NAME} | ${SITE_JOB_TITLE} (Next.js, React)`,
     template: `%s | ${SITE_NAME}`,
   },
   description: SITE_DESCRIPTION,
@@ -59,6 +60,7 @@ export default function RootLayout({
       >
         <PageTransition />
         <ScrollSmoothLayout>{children}</ScrollSmoothLayout>
+        <SpeedInsights />
       </body>
     </html>
   );

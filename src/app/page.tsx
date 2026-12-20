@@ -7,6 +7,7 @@ import Home from "@/features/home/home";
 import {
   getAbsoluteUrl,
   SITE_DESCRIPTION,
+  SITE_EMAIL,
   SITE_JOB_TITLE,
   SITE_NAME,
 } from "@/lib/site";
@@ -42,15 +43,18 @@ const profileJsonLd = {
         description: SITE_DESCRIPTION,
         address: {
           "@type": "PostalAddress",
-          addressRegion: "Central Java",
+          addressLocality: "Yogyakarta",
           addressCountry: "ID",
         },
-        worksFor: {
-          "@type": "Organization",
-          name: "WIT.ID",
-          url: "https://wit.id/",
-        },
-        knowsAbout: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
+        email: `mailto:${SITE_EMAIL}`,
+        knowsAbout: [
+          "Next.js",
+          "React",
+          "TypeScript",
+          "Tailwind CSS",
+          "SvelteKit",
+          "Core Web Vitals",
+        ],
         sameAs: contacts
           .filter(({ type }) => PROFILE_TYPES.includes(type))
           .map(({ href }) => href),

@@ -17,7 +17,13 @@ import PortfolioCatalogPreview from "@/features/portfolio-catalog/components/por
 import { cn } from "@/lib/utils";
 import ProjectArchiveCard from "./components/project-archive-card";
 import WorkCard from "./components/work-card";
-import { contacts as contactLinks, navigations, projects, works } from "./data";
+import {
+  contacts as contactLinks,
+  faqs,
+  navigations,
+  projects,
+  works,
+} from "./data";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -222,143 +228,128 @@ export default function Home() {
         ref={container}
       >
         <div className="top-0 z-0 flex max-h-svh min-h-svh flex-col items-start justify-between py-16 md:sticky md:py-24">
-          <div className="h-full w-full md:hidden">
-            <div className="flex flex-col gap-6">
-              <div className="flex flex-col gap-4">
-                <h1 className="font-bold text-5xl text-slate-100">
-                  Hello, I&apos;m Vyan
-                </h1>
+          <div className="relative h-full w-full">
+            {/* Rendered once for every breakpoint, so the page has a single h1. */}
+            <div
+              className={cn(
+                "flex flex-col gap-6 transition-[opacity,visibility] duration-300",
+                isActive !== "about" && "md:invisible md:opacity-0"
+              )}
+            >
+              <h1 className="flex flex-col gap-4">
+                <span className="text-balance font-bold text-4xl text-slate-100 lg:text-5xl">
+                  Hello, I&apos;m Vyan Insya Nur Muhammad
+                </span>{" "}
                 <span className="font-medium text-slate-100 text-xl">
-                  A Frontend Engineer from Central Java, Indonesia.
+                  A Frontend Engineer from Yogyakarta, Indonesia.
                 </span>
-              </div>
+              </h1>
               <p className="w-full max-w-96 text-slate-400 text-xl">
                 I Craft digital masterpieces: pixel-perfect, captivating, and
                 seamlessly accessible.
               </p>
             </div>
-          </div>
-          <div className="hidden h-full w-full md:block">
-            <AnimatePresence>
-              {isActive === "about" && (
-                <motion.div
-                  animate={{ opacity: 1 }}
-                  className="flex flex-col gap-6"
-                  exit={{ opacity: 0 }}
-                  initial={{ opacity: 0 }}
-                >
-                  <div className="flex flex-col gap-4">
-                    <h1 className="font-bold text-5xl text-slate-100">
-                      Hello, I&apos;m Vyan
-                    </h1>
-                    <span className="font-medium text-slate-100 text-xl">
-                      A Frontend Engineer from Central Java, Indonesia.
-                    </span>
-                  </div>
-                  <p className="w-full max-w-96 text-slate-400 text-xl">
-                    I Craft digital masterpieces: pixel-perfect, captivating,
-                    and seamlessly accessible.
-                  </p>
-                </motion.div>
-              )}
-              {isActive === "work" && (
-                <motion.div
-                  animate={{ opacity: 1 }}
-                  className="relative flex h-fit w-full flex-col gap-6"
-                  exit={{ opacity: 0 }}
-                  initial={{ opacity: 0 }}
-                >
-                  <div className="relative h-80 w-full">
-                    <Image
-                      alt="job-experience"
-                      className="!w-[80%]"
-                      fill
-                      sizes="100%"
-                      src={"/job-experience.svg"}
-                      style={{ filter: "invert(100%)" }}
-                    />
-                  </div>
+            <div className="pointer-events-none absolute inset-0 hidden md:block">
+              <AnimatePresence>
+                {isActive === "work" && (
+                  <motion.div
+                    animate={{ opacity: 1 }}
+                    className="relative flex h-fit w-full flex-col gap-6"
+                    exit={{ opacity: 0 }}
+                    initial={{ opacity: 0 }}
+                  >
+                    <div className="relative h-80 w-full">
+                      <Image
+                        alt="job-experience"
+                        className="!w-[80%]"
+                        fill
+                        sizes="100%"
+                        src={"/job-experience.svg"}
+                        style={{ filter: "invert(100%)" }}
+                      />
+                    </div>
 
-                  <p className="text-slate-400 text-xl">
-                    "Design is not just what it looks like and feels like.
+                    <p className="text-slate-400 text-xl">
+                      "Design is not just what it looks like and feels like.
+                      <br />
+                      Design is how it works" -{" "}
+                      <span className="text-lime-400 text-xl">Steve Jobs</span>
+                    </p>
+                  </motion.div>
+                )}
+                {isActive === "project" && (
+                  <motion.p
+                    animate={{ opacity: 1 }}
+                    className="relative z-10 text-start font-semibold text-6xl text-white uppercase leading-[0.8] xl:text-6xl 2xl:text-7xl"
+                    exit={{ opacity: 0 }}
+                    initial={{ opacity: 0 }}
+                  >
+                    Making
                     <br />
-                    Design is how it works" -{" "}
-                    <span className="text-lime-400 text-xl">Steve Jobs</span>
-                  </p>
-                </motion.div>
-              )}
-              {isActive === "project" && (
-                <motion.p
-                  animate={{ opacity: 1 }}
-                  className="relative z-10 text-start font-semibold text-6xl text-white uppercase leading-[0.8] xl:text-6xl 2xl:text-7xl"
-                  exit={{ opacity: 0 }}
-                  initial={{ opacity: 0 }}
-                >
-                  Making
-                  <br />
-                  <span className="text-lime-500">
-                    Good
+                    <span className="text-lime-500">
+                      Good
+                      <br />
+                      Shit
+                    </span>
                     <br />
-                    Shit
-                  </span>
-                  <br />
-                  Since
-                  <br />
-                  2021
-                </motion.p>
-              )}
-              {isActive === "catalog" && (
-                <motion.p
-                  animate={{ opacity: 1 }}
-                  className="relative z-10 text-start font-semibold text-6xl text-white uppercase leading-[0.8] xl:text-6xl 2xl:text-7xl"
-                  exit={{ opacity: 0 }}
-                  initial={{ opacity: 0 }}
-                >
-                  Project
-                  <br />
-                  <span className="text-lime-500">Catalog</span>
-                </motion.p>
-              )}
-              {isActive === "education" && (
-                <motion.div
-                  animate={{ opacity: 1 }}
-                  className="flex flex-col gap-6"
-                  exit={{ opacity: 0 }}
-                  initial={{ opacity: 0 }}
-                >
-                  <p className="text-slate-400 text-xl">
-                    Education background highlighting key achievements and
-                    coursework.
-                  </p>
-                </motion.div>
-              )}
-              {isActive === "skills" && (
-                <motion.div
-                  animate={{ opacity: 1 }}
-                  className="flex flex-col gap-6"
-                  exit={{ opacity: 0 }}
-                  initial={{ opacity: 0 }}
-                >
-                  <p className="text-slate-400 text-xl">
-                    Technical skills and expertise in various programming
-                    languages and frameworks.
-                  </p>
-                </motion.div>
-              )}
-              {isActive === "certificates" && (
-                <motion.div
-                  animate={{ opacity: 1 }}
-                  className="flex flex-col gap-6"
-                  exit={{ opacity: 0 }}
-                  initial={{ opacity: 0 }}
-                >
-                  <p className="text-slate-400 text-xl">
-                    Certificates earned to validate professional knowledge and
-                    abilities.
-                  </p>
-                </motion.div>
-              )}
-            </AnimatePresence>
+                    Since
+                    <br />
+                    2021
+                  </motion.p>
+                )}
+                {isActive === "catalog" && (
+                  <motion.p
+                    animate={{ opacity: 1 }}
+                    className="relative z-10 text-start font-semibold text-6xl text-white uppercase leading-[0.8] xl:text-6xl 2xl:text-7xl"
+                    exit={{ opacity: 0 }}
+                    initial={{ opacity: 0 }}
+                  >
+                    Project
+                    <br />
+                    <span className="text-lime-500">Catalog</span>
+                  </motion.p>
+                )}
+                {isActive === "education" && (
+                  <motion.div
+                    animate={{ opacity: 1 }}
+                    className="flex flex-col gap-6"
+                    exit={{ opacity: 0 }}
+                    initial={{ opacity: 0 }}
+                  >
+                    <p className="text-slate-400 text-xl">
+                      Education background highlighting key achievements and
+                      coursework.
+                    </p>
+                  </motion.div>
+                )}
+                {isActive === "skills" && (
+                  <motion.div
+                    animate={{ opacity: 1 }}
+                    className="flex flex-col gap-6"
+                    exit={{ opacity: 0 }}
+                    initial={{ opacity: 0 }}
+                  >
+                    <p className="text-slate-400 text-xl">
+                      Technical skills and expertise in various programming
+                      languages and frameworks.
+                    </p>
+                  </motion.div>
+                )}
+                {isActive === "certificates" && (
+                  <motion.div
+                    animate={{ opacity: 1 }}
+                    className="flex flex-col gap-6"
+                    exit={{ opacity: 0 }}
+                    initial={{ opacity: 0 }}
+                  >
+                    <p className="text-slate-400 text-xl">
+                      Certificates earned to validate professional knowledge and
+                      abilities.
+                    </p>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
           </div>
           <div className="flex flex-col gap-8">
             <div className="group/list flex flex-col gap-1">
@@ -484,20 +475,11 @@ export default function Home() {
                 Project Experience
               </h2>
               <ul className="group/list flex flex-col gap-8">
-                {projects.map(
-                  ({ title, description, href, tools, image }, index) => (
-                    <li className="h-fit w-full" key={`${index}-${title}`}>
-                      <ProjectArchiveCard
-                        description={description}
-                        href={href}
-                        image={image}
-                        index={index}
-                        title={title}
-                        tools={tools}
-                      />
-                    </li>
-                  )
-                )}
+                {projects.map((project) => (
+                  <li className="h-fit w-full" key={project.slug}>
+                    <ProjectArchiveCard {...project} />
+                  </li>
+                ))}
               </ul>
               <a
                 className="group flex flex-row items-center justify-start gap-2 text-slate-100 hover:text-lime-400"
@@ -514,6 +496,34 @@ export default function Home() {
             <div className="pt-16 md:pt-20" ref={catalogRef}>
               <PortfolioCatalogPreview />
             </div>
+
+            <section
+              aria-labelledby="faq-heading"
+              className="flex flex-col gap-8 pt-16 md:pt-20"
+            >
+              <h2
+                className="font-semibold text-lg text-white uppercase"
+                id="faq-heading"
+              >
+                Frequently Asked Questions
+              </h2>
+              <div className="flex flex-col gap-6">
+                {faqs.map(({ question, answer, link }) => (
+                  <div className="flex flex-col gap-2" key={question}>
+                    <h3 className="font-medium text-white">{question}</h3>
+                    <p className="text-slate-400">{answer}</p>
+                    {link && (
+                      <a
+                        className="w-fit break-all text-lime-400 underline underline-offset-4 hover:text-lime-300"
+                        href={link.href}
+                      >
+                        {link.label}
+                      </a>
+                    )}
+                  </div>
+                ))}
+              </div>
+            </section>
 
             <div className="grid grid-cols-6 gap-2 pt-16 opacity-50 md:pt-20">
               <div className="relative flex h-full w-full items-center justify-center">

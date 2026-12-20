@@ -43,6 +43,7 @@ export default function PortfolioCatalog() {
           frontend tooling.
         </p>
 
+        <h2 className="sr-only">All projects</h2>
         <ul className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
           {portfolioCatalogItems.map((item) => (
             <li className="h-full" key={item.slug}>
