@@ -5,7 +5,7 @@ Size: Small change
 
 ## Intent & Why
 
-Port the full-screen SVG brush-stroke splash screen and route transition from `kokoh-garage` (`page-transition.svelte` + `engine.ts`) into `vyaninsyanurmuhamad`, adapted to the portfolio's dark olive (`#0E1200`) and lime (`#a3e635`) visual identity so initial load and page transitions (`/` <-> `/portfolio` <-> `/experience`) feel cohesive and kinetic without jarring cuts.
+Port the full-screen SVG brush-stroke splash screen and route transition from `kokoh-garage` (`page-transition.svelte` + `engine.ts`) into `vyaninsyanurmuhammad`, adapted to the portfolio's dark olive (`#0E1200`) and lime (`#a3e635`) visual identity so initial load and page transitions (`/` <-> `/portfolio` <-> `/experience`) feel cohesive and kinetic without jarring cuts.
 
 ## Goals, Non-Goals & Anti-Goals
 
